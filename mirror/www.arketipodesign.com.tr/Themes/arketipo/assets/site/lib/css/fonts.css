@@ -1,0 +1,87 @@
+@font-face {
+    font-family: 'Beatrice';
+    src: url('../fonts/beatrice/Beatrice-Light.eot');
+    src: url('../fonts/beatrice/Beatrice-Light%ef%b9%96.eot#iefix') format('embedded-opentype'), url('../fonts/beatrice/Beatrice-Light.woff2') format('woff2'), url('../fonts/beatrice/Beatrice-Light.woff') format('woff'), url('../fonts/beatrice/Beatrice-Light.ttf') format('truetype'), url('../fonts/beatrice/Beatrice-Light.svg#Beatrice-Light') format('svg');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Beatrice';
+    src: url('../fonts/beatrice/Beatrice-LightItalic.eot');
+    src: url('../fonts/beatrice/Beatrice-LightItalic%ef%b9%96.eot#iefix') format('embedded-opentype'), url('../fonts/beatrice/Beatrice-LightItalic.woff2') format('woff2'), url('../fonts/beatrice/Beatrice-LightItalic.woff') format('woff'), url('../fonts/beatrice/Beatrice-LightItalic.ttf') format('truetype'), url('../fonts/beatrice/Beatrice-LightItalic.svg#Beatrice-LightItalic') format('svg');
+    font-weight: 300;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Beatrice';
+    src: url('../fonts/beatrice/Beatrice-Regular.eot');
+    src: url('../fonts/beatrice/Beatrice-Regular%ef%b9%96.eot#iefix') format('embedded-opentype'), url('../fonts/beatrice/Beatrice-Regular.woff2') format('woff2'), url('../fonts/beatrice/Beatrice-Regular.woff') format('woff'), url('../fonts/beatrice/Beatrice-Regular.ttf') format('truetype'), url('../fonts/beatrice/Beatrice-Regular.svg#Beatrice-Regular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'Beatrice';
+    src: url('../fonts/beatrice/Beatrice-RegularItalic.eot');
+    src: url('../fonts/beatrice/Beatrice-RegularItalic%ef%b9%96.eot#iefix') format('embedded-opentype'), url('../fonts/beatrice/Beatrice-RegularItalic.woff2') format('woff2'), url('../fonts/beatrice/Beatrice-RegularItalic.woff') format('woff'), url('../fonts/beatrice/Beatrice-RegularItalic.ttf') format('truetype'), url('../fonts/beatrice/Beatrice-RegularItalic.svg#Beatrice-RegularItalic') format('svg');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Beatrice';
+    src: url('../fonts/beatrice/Beatrice-Medium.eot');
+    src: url('../fonts/beatrice/Beatrice-Medium%ef%b9%96.eot#iefix') format('embedded-opentype'), url('../fonts/beatrice/Beatrice-Medium.woff2') format('woff2'), url('../fonts/beatrice/Beatrice-Medium.woff') format('woff'), url('../fonts/beatrice/Beatrice-Medium.ttf') format('truetype'), url('../fonts/beatrice/Beatrice-Medium.svg#Beatrice-Medium') format('svg');
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Beatrice';
+    src: url('../fonts/beatrice/Beatrice-MediumItalic.eot');
+    src: url('../fonts/beatrice/Beatrice-MediumItalic%ef%b9%96.eot#iefix') format('embedded-opentype'), url('../fonts/beatrice/Beatrice-MediumItalic.woff2') format('woff2'), url('../fonts/beatrice/Beatrice-MediumItalic.woff') format('woff'), url('../fonts/beatrice/Beatrice-MediumItalic.ttf') format('truetype'), url('../fonts/beatrice/Beatrice-MediumItalic.svg#Beatrice-MediumItalic') format('svg');
+    font-weight: 500;
+    font-style: italic;
+}
+
+
+
+@font-face {
+    font-family: 'Armin Grotesk';
+    src: url('../fonts/armin/ArminGrotesk-Normal.woff2') format('woff2'),
+        url('../fonts/armin/ArminGrotesk-Normal.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Armin Grotesk';
+    src: url('../fonts/armin/ArminGrotesk-UltraLight.woff2') format('woff2'),
+        url('../fonts/armin/ArminGrotesk-UltraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: light;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Armin Grotesk';
+    src: url('../fonts/armin/ArminGrotesk-SemiBold.woff2') format('woff2'),
+        url('../fonts/armin/ArminGrotesk-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: bold;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Armin Grotesk';
+    src: url('../fonts/armin/ArminGrotesk-NormalItalic.woff2') format('woff2'),
+        url('../fonts/armin/ArminGrotesk-NormalItalic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+

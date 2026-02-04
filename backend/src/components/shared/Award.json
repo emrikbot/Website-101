@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_awards",
+  "displayName": "Award",
+  "icon": "trophy",
+  "description": "Project award",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "year": {
+      "type": "integer",
+      "required": true
+    },
+    "organization": {
+      "type": "string"
+    }
+  }
+}
