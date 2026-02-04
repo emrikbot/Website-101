@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { playfair, inter, arminGrotesk } from '@/lib/fonts';
+import CustomCursor from '@/components/ui/CustomCursor';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -30,28 +32,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${arminGrotesk.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased bg-white text-black">
+        <CustomCursor />
+
         {/* Navigation */}
         <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/10">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <Link href="/" className="text-2xl font-bold tracking-tight">
+            <Link href="/" className="text-2xl font-bold tracking-tight font-playfair">
               ARKETIPO
             </Link>
             <div className="hidden md:flex items-center gap-8">
-              <Link href="/projects" className="hover:text-black/70 transition-colors">
+              <Link href="/projects" className="hover:text-black/70 transition-colors font-medium">
                 Projects
               </Link>
-              <Link href="/about" className="hover:text-black/70 transition-colors">
+              <Link href="/about" className="hover:text-black/70 transition-colors font-medium">
                 About
               </Link>
-              <Link href="/services" className="hover:text-black/70 transition-colors">
+              <Link href="/services" className="hover:text-black/70 transition-colors font-medium">
                 Services
               </Link>
-              <Link href="/contact" className="hover:text-black/70 transition-colors">
+              <Link href="/contact" className="hover:text-black/70 transition-colors font-medium">
                 Contact
               </Link>
             </div>
@@ -70,9 +74,11 @@ export default function RootLayout({
         </main>
 
         {/* Footer */}
-        <footer className="py-8 px-6 border-t border-black/10 mt-24">
-          <div className="max-w-7xl mx-auto text-center text-black/50 text-sm">
-            <p>© 2026 Arketipo Design. All rights reserved.</p>
+        <footer className="py-12 px-6 border-t border-black/10">
+          <div className="max-w-7xl mx-auto text-center">
+            <div className="font-armin-grotesk text-sm text-black/50">
+              <p>© 2026 Arketipo Design. All rights reserved.</p>
+            </div>
           </div>
         </footer>
       </body>
