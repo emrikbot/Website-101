@@ -1,6 +1,40 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { strapiClient, type StrapiProject } from '@/lib/strapi';
 
 export default function ProjectsPage() {
+  const [projects, setProjects] = useState<StrapiProject[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  const categories = ['All', 'Hospitality', 'Commercial', 'Product', 'Restaurant', 'Spa'];
+
+  useEffect(() => {
+    async function loadProjects() {
+      try {
+        setLoading(true);
+        const filters: { category?: string } = {};
+        if (selectedCategory !== 'All') {
+          filters.category = selectedCategory;
+        }
+
+        const data = await strapiClient.getProjects({
+          limit: 50,
+          ...filters,
+        });
+        setProjects(data);
+      } catch (error) {
+        console.error('Failed to load projects:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProjects();
+  }, [selectedCategory]);
+
   return (
     <div className="min-h-screen bg-white text-black font-sans">
       {/* Navigation */}
@@ -39,14 +73,15 @@ export default function ProjectsPage() {
       {/* Filters */}
       <section className="py-8 px-6 border-b border-black/10">
         <div className="max-w-7xl mx-auto flex flex-wrap gap-4">
-          {['All', 'Hospitality', 'Commercial', 'Product', 'Restaurant', 'Spa'].map((filter) => (
+          {categories.map((category) => (
             <button
-              key={filter}
+              key={category}
+              onClick={() => setSelectedCategory(category)}
               className={`px-6 py-2 border border-black/20 hover:bg-black hover:text-white transition-all ${
-                filter === 'All' ? 'bg-black text-white' : ''
+                selectedCategory === category ? 'bg-black text-white' : ''
               }`}
             >
-              {filter}
+              {category}
             </button>
           ))}
         </div>
@@ -55,20 +90,35 @@ export default function ProjectsPage() {
       {/* Projects Grid */}
       <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="group relative aspect-[4/3] bg-black/5 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0">
-                  <h3 className="text-xl font-semibold mb-2">Project Title {i + 1}</h3>
-                  <p className="text-sm opacity-80">Location, Year</p>
-                </div>
+          {loading ? (
+            <div className="flex items-center justify-center py-24">
+              <div className="text-center">
+                <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-black border-t-transparent"></div>
+                <p className="mt-4 text-black/60">Loading projects...</p>
               </div>
-            ))}
-          </div>
-          <button className="mt-12 px-8 py-4 bg-black text-white hover:bg-black/80 transition-colors mx-auto block">
-            Load More
-          </button>
+            </div>
+          ) : projects.length === 0 ? (
+            <div className="text-center py-24">
+              <p className="text-black/60">No projects found.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/projects/${project.slug}`}
+                  className="group relative aspect-[4/3] bg-black/5 overflow-hidden block"
+                >
+                  {/* Project Image */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0">
+                    <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
+                    <p className="text-sm opacity-80">{project.category?.name}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
