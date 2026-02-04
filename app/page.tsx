@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import HeroSection from '@/components/sections/HeroSection';
 
 export default function Home() {
   return (
@@ -34,57 +34,58 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center px-6">
-        <div className="max-w-5xl text-center">
-          <h1 className="text-6xl md:text-8xl font-light leading-tight mb-8">
-            We do not create the work.
-          </h1>
-          <p className="text-xl md:text-2xl text-black/60 mb-4">
-            I believe we, in fact, are discoverers.
-          </p>
-          <p className="text-lg text-black/40 mb-12">
-            — GLENN MURCUTT
-          </p>
-          <div className="text-sm text-black/50">
-            29 years of Designing Hotels, Residential & Commercial Spaces
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* Featured Projects */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-light mb-12">Featured Projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[4/3] bg-black/5 hover:bg-black/10 transition-colors flex items-center justify-center">
-                <span className="text-black/30">Project {i}</span>
-              </div>
-            ))}
-          </div>
+          <h2 className="text-3xl md:text-4xl font-light mb-4">Featured Projects</h2>
+          <p className="text-lg text-black/60 mb-8">
+            Discover our latest hospitality, commercial, and residential projects.
+          </p>
           <Link
             href="/projects"
-            className="inline-block mt-12 px-8 py-4 bg-black text-white hover:bg-black/80 transition-colors"
+            className="inline-block px-8 py-4 bg-black text-white hover:bg-black/80 transition-colors"
           >
             View All Projects
           </Link>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Services Overview */}
       <section className="py-24 px-6 bg-black/5">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-light mb-12">Our Services</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <h2 className="text-3xl md:text-4xl font-light mb-4">Our Services</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: 'Interior Design', desc: 'Creating functional and aesthetic spaces' },
-              { title: 'Spa & Wellness', desc: 'Holistic design approaches' },
-              { title: 'Architecture', desc: 'Innovative building solutions' },
-              { title: 'Product Design', desc: 'Furniture and object creation' },
+              { title: 'Interior Design', desc: 'Creating functional and aesthetic spaces', icon: '🏠' },
+              { title: 'Spa & Wellness', desc: 'Holistic design approaches', icon: '🧘' },
+              { title: 'Architecture', desc: 'Innovative building solutions', icon: '🏗️' },
+              { title: 'Product Design', desc: 'Creating furniture and objects', icon: '🛋️' },
             ].map((service, i) => (
-              <div key={i} className="p-6 bg-white hover:shadow-xl transition-shadow">
+              <div key={i} className="p-6 bg-white hover:shadow-xl transition-all cursor-pointer">
+                <div className="text-4xl mb-4">{service.icon}</div>
                 <h3 className="text-xl font-semibold mb-4">{service.title}</h3>
                 <p className="text-black/60">{service.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-24 px-6">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-light mb-12">Our Impact</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+              { value: '29+', label: 'Years of Experience' },
+              { value: '200+', label: 'Projects Completed' },
+              { value: '50+', label: 'Awards Won' },
+            ].map((stat, i) => (
+              <div key={i} className="text-center p-8 bg-black/5 rounded-lg">
+                <div className="text-6xl md:text-7xl font-light mb-4">{stat.value}</div>
+                <div className="text-black/60 text-sm uppercase tracking-wider">{stat.label}</div>
               </div>
             ))}
           </div>
